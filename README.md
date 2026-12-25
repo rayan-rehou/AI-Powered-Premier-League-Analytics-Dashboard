@@ -4,7 +4,7 @@ A live dashboard for the current 2026/27 Premier League season. It downloads the
 
 **[Open the live dashboard](https://rayan-rehou-football-analytics.streamlit.app/)** · **[Watch the demo](https://rayan-rehou.github.io/#football)**
 
-![Dashboard showing the 2026/27 season, matches played so far, and the top 3 teams by goals per match](https://rayan-rehou.github.io/premier-league-live-poster.webp)
+![The Ask the stats box answering "Who is top of the table right now?" with a table and the SQL the AI wrote](https://rayan-rehou.github.io/premier-league-ai-poster.webp)
 
 ## What you can explore
 
