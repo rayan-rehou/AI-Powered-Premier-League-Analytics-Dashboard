@@ -4,6 +4,7 @@ import pandas as pd
 import streamlit as st
 
 from main import SEASON, load_matches                                                   # NEW: reuse the season name and the loading function from main.py
+from ask import ask_stats                                                               # NEW: the AI "Ask the stats" feature lives in ask.py
 
 st.set_page_config(page_title=f"Premier League Analytics | {SEASON}")                   # Sets the text shown on the browser tab
 
@@ -144,6 +145,21 @@ else:
     st.subheader("Scoring form over the season")
     st.write("Average goals over each team's last five matches.")
     st.line_chart(form, x="Match date", y="Goals per match", color="Team")
+
+st.subheader("Ask the stats")                                                           # NEW: AI section — type a question, the AI writes the SQL, we run it
+st.write("Ask a question about this season in plain English.")
+question = st.text_input("Your question", placeholder="Which team has scored the most away goals?")
+
+if st.button("Ask") and question:                                                       # only runs when the button is clicked and the box isn't empty
+    with st.spinner("Thinking..."):
+        sql, answer, error = ask_stats(question, st.secrets["OPENAI_API_KEY"])          # key comes from .streamlit/secrets.toml
+    if error:
+        st.warning(error)
+    else:
+        st.dataframe(answer, hide_index=True)
+    if sql:
+        with st.expander("See the SQL the AI wrote"):                                   # shows how the answer was found
+            st.code(sql, language="sql")
 
 st.divider()
 st.caption(
