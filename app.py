@@ -6,7 +6,7 @@ import streamlit as st
 from main import SEASON, load_matches                                                   # NEW: reuse the season name and the loading function from main.py
 from ask import ask_stats                                                               # NEW: the AI "Ask the stats" feature lives in ask.py
 
-st.set_page_config(page_title=f"Premier League Analytics | {SEASON}")                   # Sets the text shown on the browser tab
+st.set_page_config(page_title=f"AI-Powered Premier League Analytics | {SEASON}")        # Sets the text shown on the browser tab
 
 
 @st.cache_data(ttl=6 * 60 * 60)                                                         # NEW: timer — after a download, skip this function for 6 hours
@@ -84,11 +84,11 @@ ranking = ranking.rename(columns={
     "goals_per_match": "Goals per match",
 })
 
-st.title("Premier League Analytics")
+st.title("AI-Powered Premier League Analytics")
 st.caption(f"{SEASON} season")                                                          # season comes from main.py instead of being typed here
 st.write(
     "Compare clubs’ scoring at home and away, explore head-to-head results, "
-    "and track scoring form across the season."
+    "track scoring form across the season, or ask the stats a question in plain English."
 )
 st.metric("Matches played so far", int(summary["matches"].iloc[0]))                     #label: the number grows during the season
 
@@ -147,7 +147,7 @@ else:
     st.line_chart(form, x="Match date", y="Goals per match", color="Team")
 
 st.subheader("Ask the stats")                                                           # NEW: AI section — type a question, the AI writes the SQL, we run it
-st.write("Ask a question about this season in plain English.")
+st.write("Ask about teams, results and goals this season, in plain English.")
 question = st.text_input("Your question", placeholder="Which team has scored the most away goals?")
 
 if st.button("Ask") and question:                                                       # only runs when the button is clicked and the box isn't empty
